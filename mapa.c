@@ -2,6 +2,18 @@
 #include <stdlib.h>
 #include "mapa.h"
 
+void encontramapa (MAPA* labi, POSICAO* p, char c) {
+    for(int i = 0; i < labi->linhas; i ++) {
+        for(int j = 0; j < labi->colunas; j++) {
+            if(labi->mapa[i][j] == c) {
+                p->x = i;
+                p->y = j;
+                break;
+            }
+        }
+    }
+}
+
 void liberamapa(MAPA* labi) {
     for(int i = 0; i < labi->linhas; i++) {
             free(labi->mapa[i]);

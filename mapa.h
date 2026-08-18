@@ -6,6 +6,14 @@ struct mapa {
 
 typedef struct mapa MAPA;
 
+struct posicao {
+    int x;
+    int y;
+};
+
+typedef struct posicao POSICAO;
+
+void encontramapa (MAPA* labi, POSICAO* p, char c);
 void liberamapa(MAPA* labi);
 void lemapa(MAPA* labi);
 void alocamapa(MAPA* labi);

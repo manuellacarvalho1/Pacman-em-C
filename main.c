@@ -3,47 +3,40 @@
 #include "mapa.h"
 
 MAPA labi;
+POSICAO heroi;
 
 int acabou() {
     return 0;
 }
 
 void move(char comando) {
-    int x;
-    int y;
-
-    //acha a posicao do foge foge
-    for(int i = 0; i < labi.linhas; i ++) {
-        for(int j = 0; j < labi.colunas; j++) {
-            if(labi.mapa[i][j] == '@') {
-                x = i;
-                y = j;
-                break;
-            }
-        }
-    }
+ 
+    labi.mapa[heroi.x][heroi.y] = '.';
 
     switch(comando) {
         case 'a':
-            labi.mapa[x][y-1] = '@';
+            labi.mapa[heroi.x][heroi.y-1] = '@';
+            heroi.y--;
             break;
         case 'w':
-            labi.mapa[x-1][y] = '@';
+            labi.mapa[heroi.x-1][heroi.y] = '@';
+            heroi.x--;
             break;
         case 's':
-            labi.mapa[x+1][y] = '@';
+            labi.mapa[heroi.x+1][heroi.y] = '@';
+            heroi.x++;
             break;
         case 'd':
-            labi.mapa[x][y+1] = '@';
+            labi.mapa[heroi.x][heroi.y+1] = '@';
+            heroi.y++;
             break;
      } 
-
-     labi.mapa[x][y] = '.';
 }
 
 int main() {
 
     lemapa(&labi);
+    encontramapa(&labi, &heroi, '@');
 
     do {
         imprimemapa(&labi);
@@ -54,6 +47,5 @@ int main() {
 
     } while(!acabou());
     
-
     liberamapa(&labi);
 }
