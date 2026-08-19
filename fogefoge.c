@@ -7,6 +7,23 @@
 MAPA labi;
 POSICAO heroi;
 
+void fantasmas() {
+    MAPA copia;
+    copiamapa(&copia, &labi);
+
+    for(int i = 0; i < labi.linhas; i ++) {
+        for(int j = 0; j < labi.colunas; j++) {
+
+            if(copia.mapa[i][j] == FANTASMA) {
+                if(ehvalida(&labi, i, j+1) && ehvazia(&labi, i, j+1)) {
+                    andanomapa(&labi, i, j, i, j+1);
+                }
+            }
+        }
+    }
+    liberamapa(&copia);
+}
+
 int acabou() {
     return 0;
 }
@@ -17,7 +34,6 @@ int ehdirecao(char comando) {
         comando == 'd' ||
         comando == 's';
 }
-
 
 void move(char comando) {
 
@@ -65,6 +81,7 @@ int main() {
         char comando;
         scanf(" %c", &comando);
         move(comando);
+        fantasmas();
 
     } while(!acabou());
     

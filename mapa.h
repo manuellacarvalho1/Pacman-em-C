@@ -1,4 +1,5 @@
 #define HEROI '@'
+#define FANTASMA 'O'
 #define VAZIO '.'
 #define PAREDE_VERTICAL '|'
 #define PAREDE_HORIZONTAL '-'
@@ -18,6 +19,7 @@ struct posicao {
 
 typedef struct posicao POSICAO;
 
+void copiamapa(MAPA* destino, MAPA* origem);
 void encontramapa (MAPA* labi, POSICAO* p, char c);
 void liberamapa(MAPA* labi);
 void lemapa(MAPA* labi);

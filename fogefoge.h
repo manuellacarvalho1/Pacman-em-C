@@ -6,3 +6,4 @@
 void move(char comando);
 int acabou();
 int ehdirecao(char comando);
+void fantasmas();

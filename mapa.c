@@ -1,7 +1,17 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "mapa.h"
-#include "fogefoge.h"
+
+void copiamapa(MAPA* destino, MAPA* origem) {
+    destino->linhas = origem->linhas;
+    destino->colunas = origem->colunas;
+
+    alocamapa(destino);
+    for( int i = 0; i< origem->linhas; i++) {
+        strcpy(destino->mapa[i], origem->mapa[i]);
+    }
+}
 
 void andanomapa(MAPA* labi, int xorigem, int yorigem, int xdestino, int ydestino) {
 
