@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "mapa.h"
+#include "fogefoge.h"
+
 
 MAPA labi;
 POSICAO heroi;
@@ -26,16 +28,16 @@ void move(char comando) {
     int proximoy = heroi.y;
 
     switch(comando) {
-        case 'a':
+        case ESQUERDA:
             proximoy--;
             break;
-        case 'w':
+        case CIMA:
             proximox--;
             break;
-        case 's':
+        case BAIXO:
             proximox++;
             break;
-        case 'd':
+        case DIREITA:
             proximoy++;
             break;
      } 
@@ -55,7 +57,7 @@ void move(char comando) {
 int main() {
 
     lemapa(&labi);
-    encontramapa(&labi, &heroi, '@');
+    encontramapa(&labi, &heroi, HEROI);
 
     do {
         imprimemapa(&labi);

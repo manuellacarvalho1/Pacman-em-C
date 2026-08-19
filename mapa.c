@@ -1,12 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "mapa.h"
+#include "fogefoge.h"
 
 void andanomapa(MAPA* labi, int xorigem, int yorigem, int xdestino, int ydestino) {
 
     char personagem = labi->mapa[xorigem][yorigem];
     labi->mapa[xdestino][ydestino] = personagem;
-    labi->mapa[xorigem][yorigem] = '.';
+    labi->mapa[xorigem][yorigem] = VAZIO;
 }
 
 int ehvalida(MAPA* labi, int x, int y) {
@@ -19,7 +20,7 @@ int ehvalida(MAPA* labi, int x, int y) {
 }
 
 int ehvazia(MAPA* labi, int x, int y) {
-    return labi->mapa[x][y] == '.';
+    return labi->mapa[x][y] == VAZIO;
 }
 
 void encontramapa (MAPA* labi, POSICAO* p, char c) {
