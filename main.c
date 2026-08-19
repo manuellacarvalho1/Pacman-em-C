@@ -10,27 +10,45 @@ int acabou() {
 }
 
 void move(char comando) {
+
+    if(comando != 'a' && 
+        comando != 'w' &&
+        comando != 'd' &&
+        comando != 's') 
+            return;
+        
  
-    labi.mapa[heroi.x][heroi.y] = '.';
+    int proximox = heroi.x;
+    int proximoy = heroi.y;
 
     switch(comando) {
         case 'a':
-            labi.mapa[heroi.x][heroi.y-1] = '@';
-            heroi.y--;
+            proximoy--;
             break;
         case 'w':
-            labi.mapa[heroi.x-1][heroi.y] = '@';
-            heroi.x--;
+            proximox--;
             break;
         case 's':
-            labi.mapa[heroi.x+1][heroi.y] = '@';
-            heroi.x++;
+            proximox++;
             break;
         case 'd':
-            labi.mapa[heroi.x][heroi.y+1] = '@';
-            heroi.y++;
+            proximoy++;
             break;
      } 
+
+    if(proximox >= labi.linhas)
+        return;
+    if(proximoy >= labi.colunas)
+        return;
+    if(labi.mapa[proximox][proximoy] != '.')
+        return;
+
+    labi.mapa[proximox][proximoy] = '@';
+    labi.mapa[heroi.x][heroi.y] = '.';
+    heroi.x = proximox;
+    heroi.y = proximoy;
+
+
 }
 
 int main() {
