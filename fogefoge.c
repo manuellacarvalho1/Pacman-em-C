@@ -1,11 +1,37 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "mapa.h"
 #include "fogefoge.h"
 
 
 MAPA labi;
 POSICAO heroi;
+
+int praondeofantasmavai(int xatual, int yatual, int* xdestino, int*ydestino) {
+
+    int opcoes[4][2] = {
+        { xatual, yatual +1},
+        { xatual+1, yatual},
+        { xatual, yatual -1},
+        { xatual-1, yatual},
+    };
+
+    srand(time(0));
+    for(int i = 0; i < 10; i++) {
+        int posicao = rand() % 4;
+
+        if(ehvalida(&labi, opcoes[posicao] [0], opcoes[posicao][1]) 
+        && ehvazia(&labi, opcoes[posicao] [0], opcoes[posicao][1])) {
+            *xdestino = opcoes[posicao][0];
+            *ydestino = opcoes[posicao][1];
+
+            return 1;
+        }
+    }
+
+    return 0;
+}
 
 void fantasmas() {
     MAPA copia;
@@ -15,8 +41,14 @@ void fantasmas() {
         for(int j = 0; j < labi.colunas; j++) {
 
             if(copia.mapa[i][j] == FANTASMA) {
-                if(ehvalida(&labi, i, j+1) && ehvazia(&labi, i, j+1)) {
-                    andanomapa(&labi, i, j, i, j+1);
+
+                int xdestino;
+                int ydestino;
+
+                int encontrou = praondeofantasmavai(i, j, &xdestino, &ydestino);
+
+                if(encontrou) {
+                    andanomapa(&labi, i, j, xdestino, ydestino);
                 }
             }
         }
