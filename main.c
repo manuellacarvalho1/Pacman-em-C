@@ -9,15 +9,19 @@ int acabou() {
     return 0;
 }
 
+int ehdirecao(char comando) {
+    return comando == 'a' || 
+        comando == 'w' ||
+        comando == 'd' ||
+        comando == 's';
+}
+
+
 void move(char comando) {
 
-    if(comando != 'a' && 
-        comando != 'w' &&
-        comando != 'd' &&
-        comando != 's') 
-            return;
+    if(!ehdirecao(comando))
+        return;
         
- 
     int proximox = heroi.x;
     int proximoy = heroi.y;
 
@@ -36,18 +40,15 @@ void move(char comando) {
             break;
      } 
 
-    if(proximox >= labi.linhas)
-        return;
-    if(proximoy >= labi.colunas)
-        return;
-    if(labi.mapa[proximox][proximoy] != '.')
+    if(!ehvalida(&labi, proximox, proximoy))
         return;
 
-    labi.mapa[proximox][proximoy] = '@';
-    labi.mapa[heroi.x][heroi.y] = '.';
+    if(!ehvazia(&labi, proximox, proximoy))
+        return;
+
+    andanomapa(&labi, heroi.x, heroi.y, proximox, proximoy);
     heroi.x = proximox;
     heroi.y = proximoy;
-
 
 }
 

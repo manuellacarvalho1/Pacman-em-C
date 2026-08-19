@@ -2,6 +2,26 @@
 #include <stdlib.h>
 #include "mapa.h"
 
+void andanomapa(MAPA* labi, int xorigem, int yorigem, int xdestino, int ydestino) {
+
+    char personagem = labi->mapa[xorigem][yorigem];
+    labi->mapa[xdestino][ydestino] = personagem;
+    labi->mapa[xorigem][yorigem] = '.';
+}
+
+int ehvalida(MAPA* labi, int x, int y) {
+    if(x >= labi->linhas)
+        return 0;
+    if(y >= labi->colunas)
+        return 0;
+    
+    return 1;
+}
+
+int ehvazia(MAPA* labi, int x, int y) {
+    return labi->mapa[x][y] == '.';
+}
+
 void encontramapa (MAPA* labi, POSICAO* p, char c) {
     for(int i = 0; i < labi->linhas; i ++) {
         for(int j = 0; j < labi->colunas; j++) {
